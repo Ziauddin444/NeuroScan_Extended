@@ -1,0 +1,84 @@
+name: Scan Models
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 9 * * 1'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build neuroscan-cli
+        run: cargo build --release -p neuroscan-cli
+
+      - name: Find model files
+        id: find-files
+        run: |
+          files=$(git ls-files '*.safetensors' '*.st' '*.pkl' '*.pickle' '*.bin' '*.model' | tr '\n' ' ')
+          echo "files=$files" >> $GITHUB_OUTPUT
+
+      - name: Scan model files with neuroscan
+        if: steps.find-files.outputs.files != ''
+        run: |
+          mkdir -p sarif-results
+          for file in ${{ steps.find-files.outputs.files }}; do
+            if [ -f "$file" ]; then
+              echo "Scanning: $file"
+              ./target/release/neuroscan scan "$file" --format sarif --sarif_output "sarif-results/$(echo "$file" | tr '/' '_').sarif" || true
+            fi
+          done
+
+      - name: Combine SARIF results
+        if: steps.find-files.outputs.files != ''
+        run: |
+          python3 -c "
+import json, glob, os
+results = []
+rules = {}
+for f in glob.glob('sarif-results/*.sarif'):
+    with open(f) as fh:
+        data = json.load(fh)
+    for run in data.get('runs', []):
+        driver = run.get('tool', {}).get('driver', {})
+        for rule in driver.get('rules', []):
+            rules[rule['id']] = rule
+        for result in run.get('results', []):
+            results.append(result)
+combined = {
+    '\$schema': 'https://json.schemastore.org/sarif-2.1.0.json',
+    'version': '2.1.0',
+    'runs': [{
+        'tool': {
+            'driver': {
+                'name': 'neuroscan',
+                'version': '${{ env.CARGO_PKG_VERSION }}',
+                'informationUri': 'https://github.com/ziauddin/NeuroScan_Extended',
+                'rules': list(rules.values())
+            }
+        },
+        'results': results,
+        'artifacts': []
+    }]
+}
+with open('neuroscan-results.sarif', 'w') as fh:
+    json.dump(combined, fh, indent=2)
+"
+
+      - name: Upload SARIF to GitHub code scanning
+        if: steps.find-files.outputs.files != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: neuroscan-results.sarif

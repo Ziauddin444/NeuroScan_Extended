@@ -1,0 +1,18 @@
+[package]
+name = "neuroscan-cli"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "CLI for neuroscan security scanner"
+
+[[bin]]
+name = "neuroscan"
+path = "src/main.rs"
+
+[dependencies]
+neuroscan-core = { path = "../neuroscan-core" }
+clap = { workspace = true }
+colored = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

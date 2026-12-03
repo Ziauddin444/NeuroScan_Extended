@@ -1,0 +1,14 @@
+/Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/8a26ad979868c916/out/serde-8a26ad979868c916.d: /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/525ba527b7e4207f/out/private.rs
+
+/Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/8a26ad979868c916/out/libserde-8a26ad979868c916.rlib: /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/525ba527b7e4207f/out/private.rs
+
+/Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/8a26ad979868c916/out/libserde-8a26ad979868c916.rmeta: /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/525ba527b7e4207f/out/private.rs
+
+/Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/Users/ziauddin/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/525ba527b7e4207f/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/ziauddin/Documents/GitHub/NeuroScan_Extended/target/release/build/serde/525ba527b7e4207f/out

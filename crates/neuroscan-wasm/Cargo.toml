@@ -1,0 +1,18 @@
+[package]
+name = "neuroscan-wasm"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+description = "WASM bindings for neuroscan security scanner"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+neuroscan-core = { path = "../neuroscan-core" }
+wasm-bindgen = { workspace = true, features = ["serde-serialize"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+serde-wasm-bindgen = "0.6"
+js-sys = "0.3"
